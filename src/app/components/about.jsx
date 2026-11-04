@@ -64,7 +64,7 @@ const About = () => {
     };
 
     return (
-        <section className="bg-gray-900 py-10 text-white">
+        <section id="about" className="bg-black py-10 text-white">
             <div className="container mx-auto flex min-h-[300px] flex-col items-center justify-center px-4 py-8 text-center sm:py-16">
                 <h2 className="mb-2 text-4xl font-extrabold text-white">
                     About{" "}

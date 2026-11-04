@@ -8,19 +8,19 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 const navLinks = [
   {
         title: 'Home',
-        href: '/home'
+        href: '/#home'
     },
     {
         title: 'About',
-        href: '/about'
+        href: '/#about'
     },
     {
         title: 'Projects',
-        href: '/projects'
+        href: '/#projects'
     },
     {
         title: 'Contact',
-        href: '/contact'
+        href: '/#contact'
     }
 ]
 

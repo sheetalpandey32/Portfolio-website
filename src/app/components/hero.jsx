@@ -6,7 +6,7 @@ import { TypeAnimation } from "react-type-animation";
 
 export default function HeroSection() {
     return(
-        <section className="text-white py-10 bg-gray">
+        <section id="home" className="text-white py-10 bg-black">
             <div className=" grid grid-cols-1 sm:grid-cols-12  ">
                 <div className="col-span-7 place-self-center text-center sm:text-left flex flex-col ">
             <h1 className="text-white mb-4 text-5xl sm:text-6xl font-extrabold">
