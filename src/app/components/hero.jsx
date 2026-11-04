@@ -36,9 +36,13 @@ export default function HeroSection() {
                 <button className="bg-gradient-to-r from-blue-300 to-cyan-600 text-white hover:from-blue-400 hover:to-cyan-500 py-3 px-4 w-full sm:w-auto sm:min-w-50 rounded-full">
                     Hire Me
                 </button>
-                <button className="bg-transparent text-white border border-white hover:bg-slate-800 hover:text-white py-3 px-4 w-full sm:w-auto sm:min-w-50 rounded-full">
+                <a
+                    href="/cv.pdf"
+                    download="Sheetal-CV.pdf"
+                    className="bg-transparent text-white border border-white hover:bg-slate-800 hover:text-white py-3 px-4 w-full sm:w-auto sm:min-w-50 rounded-full text-center"
+                >
                     Download Cv
-                </button>
+                </a>
             </div>
           </div>
          
