@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
-import GithubIcon from "../../../public/Images/github.png";
-import LinkedinIcon from "../../../public/Images/linkedin.png";
+import GithubIcon from "../../public/Images/github.png";
+import LinkedinIcon from "../../public/Images/linkedin.png";
 import Link from "next/link";
 import Image from "next/image";
 
