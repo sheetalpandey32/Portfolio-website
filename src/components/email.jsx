@@ -29,9 +29,9 @@ const EmailSection = () => {
       );
       setStatus("success");
       formRef.current?.reset();
-   } catch (error) {
-  console.error("EmailJS status:", error?.status);
-  console.error("EmailJS text:", error?.text);
+  } catch (error) {
+  console.error("EmailJS message:", error?.message);
+  console.error("EmailJS full error:", error);
   console.log("Env check:", {
     service: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
     template: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
