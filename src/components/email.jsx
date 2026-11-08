@@ -1,10 +1,11 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import GithubIcon from "../../public/Images/github.png";
 import LinkedinIcon from "../../public/Images/linkedin.png";
 import Link from "next/link";
 import Image from "next/image";
+import emailjs from "@emailjs/browser";
 
 const labelClass =
   "mb-2 block text-base font-semibold text-neutral-900 dark:text-white";
@@ -12,34 +13,25 @@ const fieldClass =
   "block w-full rounded-lg border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-900 placeholder-neutral-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400";
 
 const EmailSection = () => {
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
+  const formRef = useRef(null);
+  const [status, setStatus] = useState("idle");
 
-  const handleSubmit = async (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    setStatus("sending");
 
-    const data = {
-      name: e.target.name.value,
-      email: e.target.email.value,
-      message: e.target.message.value,
-    };
-
-    const JSONdata = JSON.stringify(data);
-    const endpoint = "/api/send";
-
-    const options = {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSONdata,
-    };
-
-    const response = await fetch(endpoint, options);
-    const resData = await response.json();
-
-    if (response.status === 200) {
-      console.log("Message sent.");
-      setEmailSubmitted(true);
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_USER_ID }
+      );
+      setStatus("success");
+      formRef.current?.reset();
+    } catch (error) {
+      console.error("Error sending email:", error);
+      setStatus("error");
     }
   };
 
@@ -63,7 +55,6 @@ const EmailSection = () => {
             Let&apos;s Connect
           </h5>
           <p className="text-md mb-4 max-w-md text-neutral-600 dark:text-[#ADB7BE]">
-            {" "}
             I&apos;m currently looking for new opportunities, my inbox is always
             open. Whether you have a question or just want to say hi, I&apos;ll
             try my best to get back to you!
@@ -72,6 +63,8 @@ const EmailSection = () => {
           <div className="socials flex flex-row gap-2">
             <Link
               href="https://github.com/sheetalpandey32"
+              target="_blank"
+              rel="noopener noreferrer"
               className="h-8 w-8 overflow-hidden rounded-full"
             >
               <Image
@@ -84,6 +77,8 @@ const EmailSection = () => {
             </Link>
             <Link
               href="https://linkedin.com/in/shital-pandey-9500722b4"
+              target="_blank"
+              rel="noopener noreferrer"
               className="h-8 w-8 overflow-hidden rounded-full"
             >
               <Image
@@ -95,7 +90,7 @@ const EmailSection = () => {
               />
             </Link>
             <Link
-              href="mailto:sheetalpandey32@gmail.com"
+              href="mailto:shitalpandey940@gmail.com"
               className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-[#121828]"
               aria-label="Send email"
             >
@@ -105,12 +100,25 @@ const EmailSection = () => {
         </div>
 
         <div className="z-10 w-full max-w-xl rounded-xl border border-neutral-200 bg-slate-50 p-8 dark:border-white/10 dark:bg-[#121828]">
-          {emailSubmitted ? (
-            <p className="mt-2 text-sm text-green-600 dark:text-green-500">
-              Email sent successfully!
-            </p>
+          {status === "success" ? (
+            <div>
+              <p className="mt-2 text-sm text-green-600 dark:text-green-500">
+                Email sent successfully!
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mt-4 text-sm font-semibold text-[#5F46D1] underline dark:text-indigo-300"
+              >
+                Send another message
+              </button>
+            </div>
           ) : (
-            <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+            <form
+              className="flex flex-col gap-5"
+              onSubmit={sendEmail}
+              ref={formRef}
+            >
               <div>
                 <label htmlFor="name" className={labelClass}>
                   Name
@@ -155,11 +163,18 @@ const EmailSection = () => {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#5F46D1] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#4f38b8]"
+                disabled={status === "sending"}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#5F46D1] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#4f38b8] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <EnvelopeIcon className="h-5 w-5" />
-                Send Message
+                {status === "sending" ? "Sending..." : "Send Message"}
               </button>
+
+              {status === "error" && (
+                <p className="mt-2 text-sm text-red-600 dark:text-red-500">
+                  Error sending email. Please try again later.
+                </p>
+              )}
             </form>
           )}
         </div>
