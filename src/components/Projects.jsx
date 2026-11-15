@@ -26,7 +26,7 @@ const Projects = ({ imgUrl, title, description, tags = [], gitUrl }) => {
     href={gitUrl}
     className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#181818]/80 md:hidden"
   >
-    <CodeBracketIcon className="h-6 w-6 text-white" />
+    <CodeBracketIcon className="h-6 w-6 text-white group-hover/linnk:text-white" />
   </Link>
       </div>
 
