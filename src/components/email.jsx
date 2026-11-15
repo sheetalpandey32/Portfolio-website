@@ -37,6 +37,7 @@ const EmailSection = () => {
     template: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
     key: process.env.NEXT_PUBLIC_EMAILJS_USER_ID,
   });
+  
   setStatus("error");
 }
   };
